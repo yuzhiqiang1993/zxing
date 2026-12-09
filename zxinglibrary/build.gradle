@@ -1,10 +1,9 @@
 apply plugin: 'com.android.library'
-
-apply plugin: 'com.github.dcendents.android-maven'
-group = 'com.github.yuzhiqiang1993'
+apply plugin: 'maven-publish'
 
 android {
-    compileSdkVersion compile_sdk_version
+    namespace 'com.yzq.zxinglibrary'
+    compileSdk compile_sdk_version
 
     defaultConfig {
         minSdkVersion min_sdk_version
@@ -14,7 +13,9 @@ android {
         vectorDrawables.useSupportLibrary = true
     }
 
-
+    publishing {
+        singleVariant('release')
+    }
 }
 
 dependencies {
@@ -25,4 +26,17 @@ dependencies {
     compileOnly "androidx.vectordrawable:vectordrawable:1.1.0"
     compileOnly "androidx.annotation:annotation:1.2.0"
 
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'com.github.yuzhiqiang1993'
+                artifactId = 'zxing'
+                version = version_name
+            }
+        }
+    }
 }
