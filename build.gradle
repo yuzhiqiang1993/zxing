@@ -5,7 +5,7 @@ buildscript {
 
     ext {
         /*sdk and version*/
-        compile_sdk_version = 29
+        compile_sdk_version = 35
         min_sdk_version = 21
         target_sdk_version = 29
         constraint_version = '1.1.0'
@@ -27,9 +27,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:4.2.1'
-
-        classpath 'com.github.dcendents:android-maven-gradle-plugin:2.1'
+        classpath 'com.android.tools.build:gradle:8.11.1'
     }
 }
 

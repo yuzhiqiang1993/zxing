@@ -1,7 +1,8 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion compile_sdk_version
+    namespace 'com.yzq.zxing'
+    compileSdk compile_sdk_version
     defaultConfig {
         applicationId "com.yzq.zxing"
         minSdkVersion min_sdk_version
